@@ -1,0 +1,7 @@
+v 4
+file "/home/pablo/TFG/results/baseline/fft_radix2/vhdl_oneshot/run_01/intento_01/" "tb.vhd" "3972f0571c20d87ddf7bf79c687107f282a71bd7" "20261102185405.694":
+  entity tb at 4( 191) + 0 on 13;
+  architecture sim of tb at 12( 307) + 0 on 14;
+file "/home/pablo/TFG/results/baseline/fft_radix2/vhdl_oneshot/run_01/intento_01/" "kernel.vhd" "716c3aa293e75b809ce0f5dea1cc852c127dd555" "20261102185405.579":
+  entity fft_radix2 at 1( 0) + 0 on 11;
+  architecture rtl of fft_radix2 at 24( 645) + 0 on 12;

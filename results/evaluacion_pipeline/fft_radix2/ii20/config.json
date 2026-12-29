@@ -1,0 +1,50 @@
+{
+  "spec_ruta": "/home/pablo/TFG/specs/spec_example.yaml",
+  "spec": {
+    "bloque": "fft_radix2",
+    "descripcion": "Kernel de una mariposa FFT radix-2 (Cooley-Tukey), entrada compleja de N puntos, salida compleja de N puntos.\n",
+    "entradas": [
+      {
+        "nombre": "x_real",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      },
+      {
+        "nombre": "x_imag",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      }
+    ],
+    "salidas": [
+      {
+        "nombre": "y_real",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      },
+      {
+        "nombre": "y_imag",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      }
+    ],
+    "golden_model_id": "fft_numpy_reference",
+    "restricciones": {
+      "objetivo_ii": 20,
+      "throughput_min": "100e6"
+    }
+  },
+  "timeout_run_h": null,
+  "git": {
+    "commit": "67f146045cf9e3613716e4db36f70ef7cd6d0ccd",
+    "src_agentes_modificado": true
+  },
+  "fecha_creacion": "2026-10-13T17:46:02"
+}

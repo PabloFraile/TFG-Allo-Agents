@@ -1,0 +1,372 @@
+
+$ vivado -mode batch -nojournal -nolog -source synth.tcl
+
+****** Vivado v2023.1 (64-bit)
+  **** SW Build 3865809 on Sun May  7 15:04:56 MDT 2023
+  **** IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
+  **** SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source synth.tcl
+# if {[catch {
+#   read_vhdl -vhdl2008 kernel.vhd
+#   read_xdc reloj.xdc
+#   synth_design -top fft_radix2 -part xcu280-fsvh2892-2L-e -mode out_of_context
+#   # Si por lo que sea la restricción no se aplicó, se crea aquí el reloj.
+#   if {[llength [get_clocks -quiet]] == 0} {
+#     create_clock -period 3.33 -name clk [get_ports clk]
+#   }
+#   puts "BASELINE_CLOCKS [llength [get_clocks -quiet]] [get_property PERIOD [get_clocks -quiet]]"
+#   report_utilization -file utilizacion.rpt
+#   report_timing_summary -file timing.rpt
+#   set ruta [get_timing_paths -quiet -max_paths 1 -nworst 1 -setup -sort_by slack]
+#   set wns NA
+#   if {[llength $ruta] > 0} {
+#     set s [get_property SLACK $ruta]
+#     if {$s ne ""} { set wns $s }
+#   }
+#   puts "BASELINE_WNS $wns"
+# } msg]} {
+#   puts "BASELINE_SYNTH_ERROR: $msg"
+# } else {
+#   puts "BASELINE_SYNTH_DONE"
+# }
+read_vhdl: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1276.586 ; gain = 0.027 ; free physical = 3137 ; free virtual = 9168
+Command: synth_design -top fft_radix2 -part xcu280-fsvh2892-2L-e -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcu280'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcu280'
+INFO: [Device 21-403] Loading part xcu280-fsvh2892-2L-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 11042
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3003.980 ; gain = 373.738 ; free physical = 1154 ; free virtual = 7183
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'fft_radix2' [/home/pablo/TFG/baseline/prueba_arnes_vhdl/kernel.vhd:26]
+INFO: [Synth 8-256] done synthesizing module 'fft_radix2' (0#1) [/home/pablo/TFG/baseline/prueba_arnes_vhdl/kernel.vhd:26]
+WARNING: [Synth 8-7129] Port in_we in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[9] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[8] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[7] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[6] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[5] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[4] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[3] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[2] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[1] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[0] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[31] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[30] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[29] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[28] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[27] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[26] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[25] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[24] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[23] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[22] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[21] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[20] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[19] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[18] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[17] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[16] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[15] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[14] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[13] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[12] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[11] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[10] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[9] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[8] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[7] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[6] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[5] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[4] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[3] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[2] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[1] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[0] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[31] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[30] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[29] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[28] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[27] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[26] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[25] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[24] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[23] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[22] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[21] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[20] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[19] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[18] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[17] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[16] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[15] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[14] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[13] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[12] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[11] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[10] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[9] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[8] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[7] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[6] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[5] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[4] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[3] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[2] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[1] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_imag[0] in module fft_radix2 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3088.574 ; gain = 458.332 ; free physical = 1043 ; free virtual = 7073
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3097.480 ; gain = 467.238 ; free physical = 1043 ; free virtual = 7073
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3097.480 ; gain = 467.238 ; free physical = 1043 ; free virtual = 7073
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3097.480 ; gain = 0.000 ; free physical = 1043 ; free virtual = 7073
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/pablo/TFG/baseline/prueba_arnes_vhdl/reloj.xdc]
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3253.262 ; gain = 5.938 ; free physical = 996 ; free virtual = 7026
+Finished Parsing XDC File [/home/pablo/TFG/baseline/prueba_arnes_vhdl/reloj.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3253.262 ; gain = 0.000 ; free physical = 996 ; free virtual = 7026
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3253.262 ; gain = 0.000 ; free physical = 996 ; free virtual = 7026
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3253.262 ; gain = 623.020 ; free physical = 1003 ; free virtual = 7031
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcu280-fsvh2892-2L-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3253.262 ; gain = 623.020 ; free physical = 1003 ; free virtual = 7031
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3253.262 ; gain = 623.020 ; free physical = 1003 ; free virtual = 7031
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3253.262 ; gain = 623.020 ; free physical = 998 ; free virtual = 7027
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   12 Bit       Adders := 1     
++---Registers : 
+	               29 Bit    Registers := 2     
+	               12 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---ROMs : 
+	                    ROMs := 2     
++---Muxes : 
+	   2 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 9024 (col length:94)
+BRAMs: 4032 (col length: RAMB18 288 RAMB36 144)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-7129] Port in_we in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[9] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[8] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[7] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[6] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[5] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[4] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[3] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[2] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[1] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port in_addr[0] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[31] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[30] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[29] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[28] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[27] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[26] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[25] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[24] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[23] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[22] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[21] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[20] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[19] in module fft_radix2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port x_real[18] in module fft_radix2 is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 3253.262 ; gain = 623.020 ; free physical = 999 ; free virtual = 7028
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++------------+------------+---------------+----------------+
+|Module Name | RTL Object | Depth x Width | Implemented As | 
++------------+------------+---------------+----------------+
+|fft_radix2  | y_real_reg | 1024x29       | Block RAM      | 
+|fft_radix2  | y_imag_reg | 1024x29       | Block RAM      | 
+|fft_radix2  | y_real_reg | 1024x29       | Block RAM      | 
+|fft_radix2  | y_imag_reg | 1024x29       | Block RAM      | 
++------------+------------+---------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:31 . Memory (MB): peak = 3541.637 ; gain = 911.395 ; free physical = 658 ; free virtual = 6689
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:31 . Memory (MB): peak = 3561.668 ; gain = 931.426 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance y_real_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance y_imag_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:28 ; elapsed = 00:00:31 . Memory (MB): peak = 3562.676 ; gain = 932.434 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.613 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.613 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.613 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.613 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.613 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.613 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY8   |     2|
+|2     |LUT1     |     1|
+|3     |LUT2     |     2|
+|4     |LUT4     |     4|
+|5     |LUT6     |     2|
+|6     |RAMB36E2 |     2|
+|8     |FDRE     |    14|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.613 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 76 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 3568.613 ; gain = 782.590 ; free physical = 642 ; free virtual = 6673
+Synthesis Optimization Complete : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 3568.621 ; gain = 938.371 ; free physical = 642 ; free virtual = 6673
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3579.582 ; gain = 0.000 ; free physical = 910 ; free virtual = 6941
+INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/pablo/TFG/baseline/prueba_arnes_vhdl/reloj.xdc]
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3692.605 ; gain = 38.656 ; free physical = 851 ; free virtual = 6882
+Finished Parsing XDC File [/home/pablo/TFG/baseline/prueba_arnes_vhdl/reloj.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3692.605 ; gain = 0.000 ; free physical = 849 ; free virtual = 6880
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 748a6988
+INFO: [Common 17-83] Releasing license: Synthesis
+20 Infos, 101 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:50 ; elapsed = 00:00:52 . Memory (MB): peak = 3692.605 ; gain = 2416.020 ; free physical = 849 ; free virtual = 6880
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3263.131; main = 3142.907; forked = 425.458
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4471.688; main = 3692.609; forked = 978.047
+BASELINE_CLOCKS 1 3.330
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2L, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 4430.941 ; gain = 674.305 ; free physical = 172 ; free virtual = 6203
+BASELINE_WNS 2.505
+BASELINE_SYNTH_DONE
+# exit
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  2 19:48:00 2026...

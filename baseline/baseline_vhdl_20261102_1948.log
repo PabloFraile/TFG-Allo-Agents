@@ -1,0 +1,6 @@
+nohup: no se tendrá en cuenta la entrada
+Baseline VHDL fft_radix2 | oneshot | runs=20
+Resultados en /home/pablo/TFG/results/baseline/fft_radix2/vhdl_oneshot
+  run 01 (19:48:55)
+      GHDL (análisis + simulación, timeout 900s)...
+      Vivado (synth_design, timeout 1800s)...

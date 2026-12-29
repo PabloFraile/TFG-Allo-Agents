@@ -63,6 +63,49 @@ Es **reanudable**: los runs con `resultado.json` se saltan. Si el SDK falla
 (cuota de Pro, issue #1031) el script se para sin registrar ese run como
 fallo del modelo; se relanza el mismo comando y continúa.
 
+## Evaluación repetida del pipeline (`evaluar_pipeline.py`)
+
+Para comparar con la misma n, el orquestador también se lanza N veces por
+objetivo, siempre desde cero. Usa `src/agentes/orchestrator.py` **sin
+modificarlo**: lo importa y envuelve sus funciones para registrar telemetría
+(iteraciones, nivel de la cascada alcanzado, decisión del Validador,
+tiempos, tokens). El kernel final se guarda en la carpeta del run, no en
+`results/catalogo/`.
+
+```bash
+source <ruta_Vitis_HLS_2023.1>/settings64.sh
+cd ~/TFG/baseline
+python3 -u evaluar_pipeline.py --runs 10 --objetivo-ii 20
+python3 -u evaluar_pipeline.py --runs 10 --objetivo-ii 10
+python3 -u evaluar_pipeline.py --runs 10 --objetivo-ii 5
+python3 comparativa.py
+```
+
+- `--runs` es el total deseado (reanudable, como el baseline).
+- Cada run va en un proceso hijo: un crash nativo solo mata ese run (y cuenta
+  como fallo del pipeline). Si falla el SDK (cuota, issue #1031) o el entorno
+  antes de la primera iteración, el run se aparta y el script se para sin
+  contarlo.
+- `--timeout-run H` (opcional) corta un run tras H horas y lo cuenta como
+  fallo. Por defecto manda el presupuesto del orquestador (hasta 25
+  iteraciones).
+- Las métricas se toman de la salida cruda de L4, no de lo que transcribe el
+  Validador; si el Validador da por bueno un diseño que la cascada rechaza,
+  se registra como **éxito falso**.
+- El orquestador sigue escribiendo `src/agentes/debug_iteraciones/intento_N.txt`
+  (se sobrescriben); la copia buena de cada iteración queda en
+  `results/evaluacion_pipeline/<bloque>/ii<N>/run_XX/iteraciones/`.
+
+```
+results/evaluacion_pipeline/<bloque>/ii<N>/
+├── config.json                <- spec, commit de git, si src/agentes tenía cambios sin commitear
+└── run_01/
+    ├── resultado.json         <- converge, motivo de fin, iteraciones, fallos por nivel, métricas, tiempos, tokens
+    ├── orquestador.log        <- salida completa del orquestador
+    ├── iteraciones/intento_NN.txt
+    └── fft_radix2.json        <- kernel final (mismo formato que el catálogo), si converge
+```
+
 ## Qué guarda
 
 ```

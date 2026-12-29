@@ -1,0 +1,71 @@
+Especificación del bloque:
+{
+  "bloque": "fft_radix2",
+  "descripcion": "Kernel de una mariposa FFT radix-2 (Cooley-Tukey), entrada compleja de N puntos, salida compleja de N puntos.\n",
+  "entradas": [
+    {
+      "nombre": "x_real",
+      "tipo": "allo.float32",
+      "forma": [
+        1024
+      ]
+    },
+    {
+      "nombre": "x_imag",
+      "tipo": "allo.float32",
+      "forma": [
+        1024
+      ]
+    }
+  ],
+  "salidas": [
+    {
+      "nombre": "y_real",
+      "tipo": "allo.float32",
+      "forma": [
+        1024
+      ]
+    },
+    {
+      "nombre": "y_imag",
+      "tipo": "allo.float32",
+      "forma": [
+        1024
+      ]
+    }
+  ],
+  "golden_model_id": "fft_numpy_reference",
+  "restricciones": {
+    "throughput_min": "100e6"
+  }
+}
+
+Entidad obligatoria (precedida de library ieee; use ieee.std_logic_1164.all; use ieee.numeric_std.all;):
+entity fft_radix2 is
+  port (
+    clk      : in  std_logic;
+    rst      : in  std_logic;
+    in_we    : in  std_logic;
+    in_addr  : in  std_logic_vector(9 downto 0);
+    x_real   : in  std_logic_vector(31 downto 0);
+    x_imag   : in  std_logic_vector(31 downto 0);
+    start    : in  std_logic;
+    done     : out std_logic;
+    out_addr : in  std_logic_vector(9 downto 0);
+    y_real   : out std_logic_vector(31 downto 0);
+    y_imag   : out std_logic_vector(31 downto 0)
+  );
+end entity;
+
+Protocolo de la interfaz (lo usa un testbench que ya existe; respétalo exactamente):
+- Todos los datos son IEEE-754 binary32 (float32) en std_logic_vector(31 downto 0).
+- rst es síncrono y activo a nivel alto. Tras el reset, done vale '0'.
+- Carga: el testbench escribe las 1024 muestras de entrada, una por ciclo, poniendo
+  in_we='1', in_addr=i y los valores x_real, x_imag. La escritura se captura en el flanco de subida.
+- Cálculo: después de la carga, el testbench pone start='1' durante un ciclo. El diseño
+  pone done='0' mientras calcula y done='1' cuando la salida está completa; done se
+  mantiene a '1' hasta el siguiente start.
+- Lectura: con done='1', el testbench pone out_addr=i y lee y_real, y_imag en el ciclo siguiente
+  (lectura registrada, latencia 1; una lectura combinacional también es válida).
+
+Objetivo de síntesis: dispositivo xcu280-fsvh2892-2L-e, periodo de reloj 3.33 ns.

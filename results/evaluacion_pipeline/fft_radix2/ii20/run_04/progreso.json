@@ -1,0 +1,221 @@
+{
+  "iteraciones": [
+    {
+      "intento": 1,
+      "modo": "kernel",
+      "n_errores_en_contexto": 0,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 17752,
+          "cache_read_input_tokens": 31406,
+          "cache_creation_input_tokens": 0
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 307,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3024
+        }
+      },
+      "t_generacion_s": 157.7,
+      "t_ejecutor_s": 4.0,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 995 índices discrepantes de 1024. Primeros 10: [3, 5, 6, 7, 9, 10, 11, 12, 13, 14]. max|diff_real|=5.146, max|diff_imag|=5.553, tol=0.001",
+      "t_validador_s": 7.0,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 2,
+      "modo": "kernel",
+      "n_errores_en_contexto": 1,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 6,
+          "output_tokens": 22225,
+          "cache_read_input_tokens": 101540,
+          "cache_creation_input_tokens": 20276
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 351,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3026
+        }
+      },
+      "t_generacion_s": 199.0,
+      "t_ejecutor_s": 4.3,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 229 índices discrepantes de 1024. Primeros 10: [15, 31, 47, 59, 60, 61, 62, 63, 94, 95]. max|diff_real|=0.02025, max|diff_imag|=0.02203, tol=0.001",
+      "t_validador_s": 7.4,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 3,
+      "modo": "kernel",
+      "n_errores_en_contexto": 0,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 4,
+          "output_tokens": 14397,
+          "cache_read_input_tokens": 60358,
+          "cache_creation_input_tokens": 9008
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 355,
+          "cache_read_input_tokens": 24246,
+          "cache_creation_input_tokens": 0
+        }
+      },
+      "t_generacion_s": 116.8,
+      "t_ejecutor_s": 3.8,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 995 índices discrepantes de 1024. Primeros 10: [3, 5, 6, 7, 9, 10, 11, 12, 13, 14]. max|diff_real|=5.146, max|diff_imag|=5.553, tol=0.001",
+      "t_validador_s": 7.8,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 4,
+      "modo": "kernel",
+      "n_errores_en_contexto": 1,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 4,
+          "output_tokens": 16442,
+          "cache_read_input_tokens": 57177,
+          "cache_creation_input_tokens": 18170
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 380,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3167
+        }
+      },
+      "t_generacion_s": 148.3,
+      "t_ejecutor_s": 3.9,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 229 índices discrepantes de 1024. Primeros 10: [15, 31, 47, 59, 60, 61, 62, 63, 94, 95]. max|diff_real|=0.02026, max|diff_imag|=0.02203, tol=0.001",
+      "t_validador_s": 6.4,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 5,
+      "modo": "kernel",
+      "n_errores_en_contexto": 0,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 19790,
+          "cache_read_input_tokens": 31406,
+          "cache_creation_input_tokens": 0
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 300,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3223
+        }
+      },
+      "t_generacion_s": 167.2,
+      "t_ejecutor_s": 150.1,
+      "niveles_ok": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "primer_fallo_cascada": null,
+      "cascada_ok": true,
+      "metricas_l4": {
+        "II": 20,
+        "latencia_peor_caso": "73638",
+        "periodo_reloj_estimado_ns": "2.846",
+        "BRAM": "0",
+        "DSP": "19",
+        "LUT": "18969",
+        "FF": "27596"
+      },
+      "l4_timeout": false,
+      "salida_fallo": null,
+      "t_validador_s": 6.8,
+      "validador_nivel_fallo": "ninguno",
+      "validador_decision": "continuar",
+      "validador_metricas": {
+        "II": 20,
+        "latencia_peor_caso": "73638",
+        "periodo_reloj_estimado_ns": "2.846",
+        "BRAM": "0",
+        "DSP": "19",
+        "LUT": "18969",
+        "FF": "27596"
+      }
+    }
+  ],
+  "convergio": true,
+  "uso_por_rol": {
+    "generador": {
+      "llamadas": 5,
+      "input_tokens": 18,
+      "output_tokens": 90606,
+      "cache_read_input_tokens": 281887,
+      "cache_creation_input_tokens": 47454
+    },
+    "validador": {
+      "llamadas": 5,
+      "input_tokens": 10,
+      "output_tokens": 1693,
+      "cache_read_input_tokens": 109134,
+      "cache_creation_input_tokens": 12440
+    }
+  },
+  "intento_exito": 5,
+  "ruta_kernel_final": "/home/pablo/TFG/results/evaluacion_pipeline/fft_radix2/ii20/run_04/fft_radix2.json"
+}

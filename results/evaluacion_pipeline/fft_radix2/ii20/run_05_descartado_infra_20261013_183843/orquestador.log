@@ -1,0 +1,115 @@
+
+=== Iteración de kernel 1/6 (intento global #1) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    buf_real: float32[1024]
+    buf_imag: float32[1024]
+
+    # --- Bit-reversal permutation (cada posicion se calcula de forma
+    # independiente a partir de su indice 'ib', sin recurrencia entre
+    # elemen ...
+    (código completo guardado en debug_iteraciones/intento_1.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+El kernel generado no coincide con la referencia numérica 'fft_numpy_reference': 921 de 1024 índices discrepantes (89.9%), con desviaciones máximas muy por encima de la tolerancia (max|diff_real|=1.622, max|diff_imag|=1.504 vs tol=0.001). Esto no es un error de redondeo marginal, sugiere un fallo estructural (orden de bit-reversal, mapeo de twiddle factors, o normalización incorrecta en la FFT). Revisar la etapa de butterfly/twiddle y la normalización antes de reintentar; primeros índices afectados: [3,5,6,7,10,11,12,13,14,15].
+
+=== Iteración de kernel 2/6 (intento global #2) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    buf_real: float32[1024] = 0.0
+    buf_imag: float32[1024] = 0.0
+
+    # ---- Bit-reversal permutation (N = 1024 = 2^10) ----
+    for i in range(1024):
+        idx: int32 = i
+        rev: int32 = 0
+
+         ...
+    (código completo guardado en debug_iteraciones/intento_2.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+El kernel generado no reproduce el resultado numérico de referencia 'fft_numpy_reference': 555 de 1024 índices discrepantes (54%), con max|diff_real|=0.09971 y max|diff_imag|=0.09169, muy por encima de la tolerancia tol=0.001. Esto indica un error funcional en la lógica del kernel (no un problema de schedule/HLS), posiblemente en el orden de las etapas de la FFT, bit-reversal, cálculo de los twiddle factors, o normalización. Revisar la implementación antes de reintentar.
+⚠️  2 fallos consecutivos en L2 (umbral=2) -- forzando regeneración desde cero aunque el Validador propuso 'continuar'.
+↻ Regenerando desde cero (se descarta el historial de errores).
+
+=== Iteración de kernel 3/6 (intento global #3) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+
+    buf_real: float32[1024]
+    buf_imag: float32[1024]
+
+    # ---- bit-reversal permutation (10-bit index, N=1024) ----
+    for i in range(1024):
+        idx: int32 = i
+        rev: int32 = 0
+
+        half_i ...
+    (código completo guardado en debug_iteraciones/intento_3.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+L2 falla: 229/1024 índices discrepantes frente a 'fft_numpy_reference' (22.4% de las muestras), con error máximo muy por encima de la tolerancia (0.02029/0.02208 vs tol=0.001). Los índices divergentes (15, 31, 47, 59-63, 94, 95...) se concentran en posiciones relacionadas con potencias de 2 menos 1 y bloques consecutivos, lo que sugiere un problema en el bit-reversal/permutación de entrada o en la precisión de los twiddle factors de la mariposa FFT, no un error aleatorio de redondeo. Revisar la etapa de reordenamiento de índices y la precisión (fixed-point/float) usada en el cálculo de los coeficientes W_N^k antes de reintentar L2. Como es el primer fallo registrado en L2, se continúa la cascada aplicando el fix dirigido en lugar de regenerar el kernel completo.
+
+=== Iteración de kernel 4/6 (intento global #4) ===
+--- Código generado ---
+### KERNEL
+
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+
+    # ---------------------------------------------------------------
+    # Bit-reversal permutation: x[i] -> y[bitreverse_10bits(i)]
+    # (computed inside the kernel, no external/global tables)
+    # ----- ...
+    (código completo guardado en debug_iteraciones/intento_4.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+L2 falló: 229 de 1024 índices discrepantes respecto a la referencia 'fft_numpy_reference' (primeros 10: [15, 31, 47, 59, 60, 61, 62, 63, 94, 95]). El error máximo supera la tolerancia en más de 20x (max|diff_real|=0.02023, max|diff_imag|=0.02202 vs tol=0.001), y la concentración de índices en bloques contiguos (59-63, etc.) sugiere un problema estructural en la implementación del kernel (p.ej. bit-reversal, twiddle factors o etapa de butterfly mal indexada), no un simple error de redondeo. L1 (sintaxis/tipos) pasó correctamente.
+⚠️  2 fallos consecutivos en L2 (umbral=2) -- forzando regeneración desde cero aunque el Validador propuso 'continuar'.
+↻ Regenerando desde cero (se descarta el historial de errores).
+
+=== Iteración de kernel 5/6 (intento global #5) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+
+    buf_real: float32[1024]
+    buf_imag: float32[1024]
+
+    TWO_PI: float32 = 6.283185307179586
+
+    # ---- bit-reversal permutation ----
+    for i in range(1024):
+        num: int32 = i
+        rev: int32 = ...
+    (código completo guardado en debug_iteraciones/intento_5.txt)
+
+[!] Fallo de infraestructura: SDK (validador): ResultMessage is_error: You've hit your session limit · resets 7:10pm (Europe/Madrid)
