@@ -1,0 +1,41 @@
+
+=== Iteración de kernel 1/6 (intento global #1) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    # ---------------------------------------------------------------
+    # Bit-reversal permutation (10 bits, N = 1024)
+    # ---------------------------------------------------------------
+    for i in range ...
+    (código completo guardado en debug_iteraciones/intento_1.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+La verificación funcional contra la referencia NumPy de FFT falla: 921 de 1024 índices discrepantes (89.9%), con errores de magnitud elevada (max|diff_real|=1.622, max|diff_imag|=1.504) muy por encima de la tolerancia (0.001). No es un error de redondeo: la discrepancia masiva sugiere un fallo estructural en el kernel (p. ej. orden de bit-reversal incorrecto, mapeo de índices erróneo, o etapa de mariposa mal implementada). Revisar la lógica de permutación/indexado y la implementación de las etapas de la FFT antes de reintentar la verificación L2. L1 (sintaxis/tipos) fue correcto, por lo que el problema es puramente funcional/algorítmico, no de compilación.
+
+=== Iteración de kernel 2/6 (intento global #2) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+
+    buf_real: float32[1024] = 0.0
+    buf_imag: float32[1024] = 0.0
+
+    # ---- Permutacion bit-reversal (calculada dentro del kernel, sin tablas globales) ----
+    for i_br in range(1024):
+        x_bits: in ...
+    (código completo guardado en debug_iteraciones/intento_2.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.NINGUNO, decision=DecisionEscalada.CONTINUAR ---
+Las cuatro etapas de la cascada (L1-L4) han pasado correctamente. L1: sintaxis y tipos OK. L2: equivalencia funcional verificada contra el golden model 'fft_numpy_reference'. L3: equivalencia de schedule confirmada vía allo.verify(s, s_orig). L4: síntesis HLS completada con II=20, latencia de peor caso 74726 ciclos, periodo de reloj estimado 2.846 ns (~351 MHz), y utilización de recursos razonable (BRAM=8, DSP=22, LUT=17807, FF=21285). No se requiere ninguna acción correctiva; se puede proceder al siguiente paso de la cascada o a la implementación final.
+
+✅ Éxito. Guardado en el catálogo: /home/pablo/TFG/results/evaluacion_pipeline/fft_radix2/ii20/run_03/fft_radix2.json

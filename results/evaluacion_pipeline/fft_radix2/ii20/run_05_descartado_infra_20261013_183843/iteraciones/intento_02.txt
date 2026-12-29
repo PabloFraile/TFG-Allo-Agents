@@ -1,0 +1,332 @@
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    buf_real: float32[1024] = 0.0
+    buf_imag: float32[1024] = 0.0
+
+    # ---- Bit-reversal permutation (N = 1024 = 2^10) ----
+    for i in range(1024):
+        idx: int32 = i
+        rev: int32 = 0
+
+        bit0: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit0
+
+        bit1: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit1
+
+        bit2: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit2
+
+        bit3: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit3
+
+        bit4: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit4
+
+        bit5: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit5
+
+        bit6: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit6
+
+        bit7: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit7
+
+        bit8: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit8
+
+        bit9: int32 = idx - (idx / 2) * 2
+        idx = idx / 2
+        rev = rev * 2 + bit9
+
+        buf_real[rev] = x_real[i]
+        buf_imag[rev] = x_imag[i]
+
+    # ================= Stage 1: M=2, HALF=1, GROUPS=512 =================
+    for g1 in range(512):
+        for j1 in range(1):
+            j1_f: float32 = j1
+            angle1: float32 = -3.14159265358979 * j1_f
+            x2_1: float32 = angle1 * angle1
+            x4_1: float32 = x2_1 * x2_1
+            x6_1: float32 = x4_1 * x2_1
+            x8_1: float32 = x4_1 * x4_1
+            x10_1: float32 = x8_1 * x2_1
+            x12_1: float32 = x6_1 * x6_1
+            cos1: float32 = 1.0 - x2_1 / 2.0 + x4_1 / 24.0 - x6_1 / 720.0 + x8_1 / 40320.0 - x10_1 / 3628800.0 + x12_1 / 479001600.0
+            sin1: float32 = angle1 - angle1 * x2_1 / 6.0 + angle1 * x4_1 / 120.0 - angle1 * x6_1 / 5040.0 + angle1 * x8_1 / 362880.0 - angle1 * x10_1 / 39916800.0
+            idx1_1: int32 = g1 * 2 + j1
+            idx2_1: int32 = idx1_1 + 1
+            tReal1: float32 = cos1 * buf_real[idx2_1] - sin1 * buf_imag[idx2_1]
+            tImag1: float32 = cos1 * buf_imag[idx2_1] + sin1 * buf_real[idx2_1]
+            uReal1: float32 = buf_real[idx1_1]
+            uImag1: float32 = buf_imag[idx1_1]
+            buf_real[idx1_1] = uReal1 + tReal1
+            buf_imag[idx1_1] = uImag1 + tImag1
+            buf_real[idx2_1] = uReal1 - tReal1
+            buf_imag[idx2_1] = uImag1 - tImag1
+
+    # ================= Stage 2: M=4, HALF=2, GROUPS=256 =================
+    for g2 in range(256):
+        for j2 in range(2):
+            j2_f: float32 = j2
+            angle2: float32 = -1.5707963267948966 * j2_f
+            x2_2: float32 = angle2 * angle2
+            x4_2: float32 = x2_2 * x2_2
+            x6_2: float32 = x4_2 * x2_2
+            x8_2: float32 = x4_2 * x4_2
+            x10_2: float32 = x8_2 * x2_2
+            x12_2: float32 = x6_2 * x6_2
+            cos2: float32 = 1.0 - x2_2 / 2.0 + x4_2 / 24.0 - x6_2 / 720.0 + x8_2 / 40320.0 - x10_2 / 3628800.0 + x12_2 / 479001600.0
+            sin2: float32 = angle2 - angle2 * x2_2 / 6.0 + angle2 * x4_2 / 120.0 - angle2 * x6_2 / 5040.0 + angle2 * x8_2 / 362880.0 - angle2 * x10_2 / 39916800.0
+            idx1_2: int32 = g2 * 4 + j2
+            idx2_2: int32 = idx1_2 + 2
+            tReal2: float32 = cos2 * buf_real[idx2_2] - sin2 * buf_imag[idx2_2]
+            tImag2: float32 = cos2 * buf_imag[idx2_2] + sin2 * buf_real[idx2_2]
+            uReal2: float32 = buf_real[idx1_2]
+            uImag2: float32 = buf_imag[idx1_2]
+            buf_real[idx1_2] = uReal2 + tReal2
+            buf_imag[idx1_2] = uImag2 + tImag2
+            buf_real[idx2_2] = uReal2 - tReal2
+            buf_imag[idx2_2] = uImag2 - tImag2
+
+    # ================= Stage 3: M=8, HALF=4, GROUPS=128 =================
+    for g3 in range(128):
+        for j3 in range(4):
+            j3_f: float32 = j3
+            angle3: float32 = -0.7853981633974483 * j3_f
+            x2_3: float32 = angle3 * angle3
+            x4_3: float32 = x2_3 * x2_3
+            x6_3: float32 = x4_3 * x2_3
+            x8_3: float32 = x4_3 * x4_3
+            x10_3: float32 = x8_3 * x2_3
+            x12_3: float32 = x6_3 * x6_3
+            cos3: float32 = 1.0 - x2_3 / 2.0 + x4_3 / 24.0 - x6_3 / 720.0 + x8_3 / 40320.0 - x10_3 / 3628800.0 + x12_3 / 479001600.0
+            sin3: float32 = angle3 - angle3 * x2_3 / 6.0 + angle3 * x4_3 / 120.0 - angle3 * x6_3 / 5040.0 + angle3 * x8_3 / 362880.0 - angle3 * x10_3 / 39916800.0
+            idx1_3: int32 = g3 * 8 + j3
+            idx2_3: int32 = idx1_3 + 4
+            tReal3: float32 = cos3 * buf_real[idx2_3] - sin3 * buf_imag[idx2_3]
+            tImag3: float32 = cos3 * buf_imag[idx2_3] + sin3 * buf_real[idx2_3]
+            uReal3: float32 = buf_real[idx1_3]
+            uImag3: float32 = buf_imag[idx1_3]
+            buf_real[idx1_3] = uReal3 + tReal3
+            buf_imag[idx1_3] = uImag3 + tImag3
+            buf_real[idx2_3] = uReal3 - tReal3
+            buf_imag[idx2_3] = uImag3 - tImag3
+
+    # ================= Stage 4: M=16, HALF=8, GROUPS=64 =================
+    for g4 in range(64):
+        for j4 in range(8):
+            j4_f: float32 = j4
+            angle4: float32 = -0.39269908169872414 * j4_f
+            x2_4: float32 = angle4 * angle4
+            x4_4: float32 = x2_4 * x2_4
+            x6_4: float32 = x4_4 * x2_4
+            x8_4: float32 = x4_4 * x4_4
+            x10_4: float32 = x8_4 * x2_4
+            x12_4: float32 = x6_4 * x6_4
+            cos4: float32 = 1.0 - x2_4 / 2.0 + x4_4 / 24.0 - x6_4 / 720.0 + x8_4 / 40320.0 - x10_4 / 3628800.0 + x12_4 / 479001600.0
+            sin4: float32 = angle4 - angle4 * x2_4 / 6.0 + angle4 * x4_4 / 120.0 - angle4 * x6_4 / 5040.0 + angle4 * x8_4 / 362880.0 - angle4 * x10_4 / 39916800.0
+            idx1_4: int32 = g4 * 16 + j4
+            idx2_4: int32 = idx1_4 + 8
+            tReal4: float32 = cos4 * buf_real[idx2_4] - sin4 * buf_imag[idx2_4]
+            tImag4: float32 = cos4 * buf_imag[idx2_4] + sin4 * buf_real[idx2_4]
+            uReal4: float32 = buf_real[idx1_4]
+            uImag4: float32 = buf_imag[idx1_4]
+            buf_real[idx1_4] = uReal4 + tReal4
+            buf_imag[idx1_4] = uImag4 + tImag4
+            buf_real[idx2_4] = uReal4 - tReal4
+            buf_imag[idx2_4] = uImag4 - tImag4
+
+    # ================= Stage 5: M=32, HALF=16, GROUPS=32 =================
+    for g5 in range(32):
+        for j5 in range(16):
+            j5_f: float32 = j5
+            angle5: float32 = -0.19634954084936207 * j5_f
+            x2_5: float32 = angle5 * angle5
+            x4_5: float32 = x2_5 * x2_5
+            x6_5: float32 = x4_5 * x2_5
+            x8_5: float32 = x4_5 * x4_5
+            x10_5: float32 = x8_5 * x2_5
+            x12_5: float32 = x6_5 * x6_5
+            cos5: float32 = 1.0 - x2_5 / 2.0 + x4_5 / 24.0 - x6_5 / 720.0 + x8_5 / 40320.0 - x10_5 / 3628800.0 + x12_5 / 479001600.0
+            sin5: float32 = angle5 - angle5 * x2_5 / 6.0 + angle5 * x4_5 / 120.0 - angle5 * x6_5 / 5040.0 + angle5 * x8_5 / 362880.0 - angle5 * x10_5 / 39916800.0
+            idx1_5: int32 = g5 * 32 + j5
+            idx2_5: int32 = idx1_5 + 16
+            tReal5: float32 = cos5 * buf_real[idx2_5] - sin5 * buf_imag[idx2_5]
+            tImag5: float32 = cos5 * buf_imag[idx2_5] + sin5 * buf_real[idx2_5]
+            uReal5: float32 = buf_real[idx1_5]
+            uImag5: float32 = buf_imag[idx1_5]
+            buf_real[idx1_5] = uReal5 + tReal5
+            buf_imag[idx1_5] = uImag5 + tImag5
+            buf_real[idx2_5] = uReal5 - tReal5
+            buf_imag[idx2_5] = uImag5 - tImag5
+
+    # ================= Stage 6: M=64, HALF=32, GROUPS=16 =================
+    for g6 in range(16):
+        for j6 in range(32):
+            j6_f: float32 = j6
+            angle6: float32 = -0.09817477042468103 * j6_f
+            x2_6: float32 = angle6 * angle6
+            x4_6: float32 = x2_6 * x2_6
+            x6_6: float32 = x4_6 * x2_6
+            x8_6: float32 = x4_6 * x4_6
+            x10_6: float32 = x8_6 * x2_6
+            x12_6: float32 = x6_6 * x6_6
+            cos6: float32 = 1.0 - x2_6 / 2.0 + x4_6 / 24.0 - x6_6 / 720.0 + x8_6 / 40320.0 - x10_6 / 3628800.0 + x12_6 / 479001600.0
+            sin6: float32 = angle6 - angle6 * x2_6 / 6.0 + angle6 * x4_6 / 120.0 - angle6 * x6_6 / 5040.0 + angle6 * x8_6 / 362880.0 - angle6 * x10_6 / 39916800.0
+            idx1_6: int32 = g6 * 64 + j6
+            idx2_6: int32 = idx1_6 + 32
+            tReal6: float32 = cos6 * buf_real[idx2_6] - sin6 * buf_imag[idx2_6]
+            tImag6: float32 = cos6 * buf_imag[idx2_6] + sin6 * buf_real[idx2_6]
+            uReal6: float32 = buf_real[idx1_6]
+            uImag6: float32 = buf_imag[idx1_6]
+            buf_real[idx1_6] = uReal6 + tReal6
+            buf_imag[idx1_6] = uImag6 + tImag6
+            buf_real[idx2_6] = uReal6 - tReal6
+            buf_imag[idx2_6] = uImag6 - tImag6
+
+    # ================= Stage 7: M=128, HALF=64, GROUPS=8 =================
+    for g7 in range(8):
+        for j7 in range(64):
+            j7_f: float32 = j7
+            angle7: float32 = -0.04908738521234052 * j7_f
+            x2_7: float32 = angle7 * angle7
+            x4_7: float32 = x2_7 * x2_7
+            x6_7: float32 = x4_7 * x2_7
+            x8_7: float32 = x4_7 * x4_7
+            x10_7: float32 = x8_7 * x2_7
+            x12_7: float32 = x6_7 * x6_7
+            cos7: float32 = 1.0 - x2_7 / 2.0 + x4_7 / 24.0 - x6_7 / 720.0 + x8_7 / 40320.0 - x10_7 / 3628800.0 + x12_7 / 479001600.0
+            sin7: float32 = angle7 - angle7 * x2_7 / 6.0 + angle7 * x4_7 / 120.0 - angle7 * x6_7 / 5040.0 + angle7 * x8_7 / 362880.0 - angle7 * x10_7 / 39916800.0
+            idx1_7: int32 = g7 * 128 + j7
+            idx2_7: int32 = idx1_7 + 64
+            tReal7: float32 = cos7 * buf_real[idx2_7] - sin7 * buf_imag[idx2_7]
+            tImag7: float32 = cos7 * buf_imag[idx2_7] + sin7 * buf_real[idx2_7]
+            uReal7: float32 = buf_real[idx1_7]
+            uImag7: float32 = buf_imag[idx1_7]
+            buf_real[idx1_7] = uReal7 + tReal7
+            buf_imag[idx1_7] = uImag7 + tImag7
+            buf_real[idx2_7] = uReal7 - tReal7
+            buf_imag[idx2_7] = uImag7 - tImag7
+
+    # ================= Stage 8: M=256, HALF=128, GROUPS=4 =================
+    for g8 in range(4):
+        for j8 in range(128):
+            j8_f: float32 = j8
+            angle8: float32 = -0.024543692606170259 * j8_f
+            x2_8: float32 = angle8 * angle8
+            x4_8: float32 = x2_8 * x2_8
+            x6_8: float32 = x4_8 * x2_8
+            x8_8: float32 = x4_8 * x4_8
+            x10_8: float32 = x8_8 * x2_8
+            x12_8: float32 = x6_8 * x6_8
+            cos8: float32 = 1.0 - x2_8 / 2.0 + x4_8 / 24.0 - x6_8 / 720.0 + x8_8 / 40320.0 - x10_8 / 3628800.0 + x12_8 / 479001600.0
+            sin8: float32 = angle8 - angle8 * x2_8 / 6.0 + angle8 * x4_8 / 120.0 - angle8 * x6_8 / 5040.0 + angle8 * x8_8 / 362880.0 - angle8 * x10_8 / 39916800.0
+            idx1_8: int32 = g8 * 256 + j8
+            idx2_8: int32 = idx1_8 + 128
+            tReal8: float32 = cos8 * buf_real[idx2_8] - sin8 * buf_imag[idx2_8]
+            tImag8: float32 = cos8 * buf_imag[idx2_8] + sin8 * buf_real[idx2_8]
+            uReal8: float32 = buf_real[idx1_8]
+            uImag8: float32 = buf_imag[idx1_8]
+            buf_real[idx1_8] = uReal8 + tReal8
+            buf_imag[idx1_8] = uImag8 + tImag8
+            buf_real[idx2_8] = uReal8 - tReal8
+            buf_imag[idx2_8] = uImag8 - tImag8
+
+    # ================= Stage 9: M=512, HALF=256, GROUPS=2 =================
+    for g9 in range(2):
+        for j9 in range(256):
+            j9_f: float32 = j9
+            angle9: float32 = -0.012271846303085129 * j9_f
+            x2_9: float32 = angle9 * angle9
+            x4_9: float32 = x2_9 * x2_9
+            x6_9: float32 = x4_9 * x2_9
+            x8_9: float32 = x4_9 * x4_9
+            x10_9: float32 = x8_9 * x2_9
+            x12_9: float32 = x6_9 * x6_9
+            cos9: float32 = 1.0 - x2_9 / 2.0 + x4_9 / 24.0 - x6_9 / 720.0 + x8_9 / 40320.0 - x10_9 / 3628800.0 + x12_9 / 479001600.0
+            sin9: float32 = angle9 - angle9 * x2_9 / 6.0 + angle9 * x4_9 / 120.0 - angle9 * x6_9 / 5040.0 + angle9 * x8_9 / 362880.0 - angle9 * x10_9 / 39916800.0
+            idx1_9: int32 = g9 * 512 + j9
+            idx2_9: int32 = idx1_9 + 256
+            tReal9: float32 = cos9 * buf_real[idx2_9] - sin9 * buf_imag[idx2_9]
+            tImag9: float32 = cos9 * buf_imag[idx2_9] + sin9 * buf_real[idx2_9]
+            uReal9: float32 = buf_real[idx1_9]
+            uImag9: float32 = buf_imag[idx1_9]
+            buf_real[idx1_9] = uReal9 + tReal9
+            buf_imag[idx1_9] = uImag9 + tImag9
+            buf_real[idx2_9] = uReal9 - tReal9
+            buf_imag[idx2_9] = uImag9 - tImag9
+
+    # ================= Stage 10: M=1024, HALF=512, GROUPS=1 =================
+    for g10 in range(1):
+        for j10 in range(512):
+            j10_f: float32 = j10
+            angle10: float32 = -0.006135923151542565 * j10_f
+            x2_10: float32 = angle10 * angle10
+            x4_10: float32 = x2_10 * x2_10
+            x6_10: float32 = x4_10 * x2_10
+            x8_10: float32 = x4_10 * x4_10
+            x10_10: float32 = x8_10 * x2_10
+            x12_10: float32 = x6_10 * x6_10
+            cos10: float32 = 1.0 - x2_10 / 2.0 + x4_10 / 24.0 - x6_10 / 720.0 + x8_10 / 40320.0 - x10_10 / 3628800.0 + x12_10 / 479001600.0
+            sin10: float32 = angle10 - angle10 * x2_10 / 6.0 + angle10 * x4_10 / 120.0 - angle10 * x6_10 / 5040.0 + angle10 * x8_10 / 362880.0 - angle10 * x10_10 / 39916800.0
+            idx1_10: int32 = g10 * 1024 + j10
+            idx2_10: int32 = idx1_10 + 512
+            tReal10: float32 = cos10 * buf_real[idx2_10] - sin10 * buf_imag[idx2_10]
+            tImag10: float32 = cos10 * buf_imag[idx2_10] + sin10 * buf_real[idx2_10]
+            uReal10: float32 = buf_real[idx1_10]
+            uImag10: float32 = buf_imag[idx1_10]
+            buf_real[idx1_10] = uReal10 + tReal10
+            buf_imag[idx1_10] = uImag10 + tImag10
+            buf_real[idx2_10] = uReal10 - tReal10
+            buf_imag[idx2_10] = uImag10 - tImag10
+
+    # ---- Write result out ----
+    for k in range(1024):
+        y_real[k] = buf_real[k]
+        y_imag[k] = buf_imag[k]
+```
+
+### SCHEDULE
+```python
+from allo.customize import Partition
+
+s = allo.customize(kernel)
+
+# Partition the in-place working buffers so butterfly stages (with
+# varying stride "half" per stage) can be pipelined without port conflicts.
+s.partition("kernel:buf_real", partition_type=Partition.Cyclic, factor=8)
+s.partition("kernel:buf_imag", partition_type=Partition.Cyclic, factor=8)
+
+# Bit-reversal and final writeback loops.
+s.pipeline("i", initiation_interval=20)
+s.pipeline("k", initiation_interval=20)
+
+# Per-stage: pipeline whichever axis (g or j) has the larger trip count.
+s.pipeline("g1", initiation_interval=20)
+s.pipeline("g2", initiation_interval=20)
+s.pipeline("g3", initiation_interval=20)
+s.pipeline("g4", initiation_interval=20)
+s.pipeline("g5", initiation_interval=20)
+s.pipeline("j6", initiation_interval=20)
+s.pipeline("j7", initiation_interval=20)
+s.pipeline("j8", initiation_interval=20)
+s.pipeline("j9", initiation_interval=20)
+s.pipeline("j10", initiation_interval=20)
+```

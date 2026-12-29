@@ -1,0 +1,42 @@
+
+=== Iteración de kernel 1/6 (intento global #1) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    # ---- Bit-reversal permutation (compute index table inline, no globals) ----
+    for i0 in range(1024):
+        temp0: int32 = i0
+        rev0: int32 = 0
+        for b0 in range(10):
+            half0: in ...
+    (código completo guardado en debug_iteraciones/intento_1.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+El kernel generado no coincide numéricamente con la referencia 'fft_numpy_reference': 811 de 1024 índices discrepantes (79%), con error máximo muy por encima de tolerancia (max|diff_real|=0.3864, max|diff_imag|=0.4192 vs tol=0.001). Esto no es un problema de redondeo menor, sugiere un error estructural en el algoritmo (posible bit-reversal incorrecto, mal ordenamiento de mariposas FFT, o factor de twiddle erróneo). Revisar la implementación del kernel antes de reintentar la validación L3/L4.
+
+=== Iteración de kernel 2/6 (intento global #2) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    # ---- Bit-reversal permutation (DIT), computed from the index itself ----
+    for i in range(1024):
+        temp: int32 = i
+        rev: int32 = 0
+        for b in range(10):
+            bit: int32 = temp ...
+    (código completo guardado en debug_iteraciones/intento_2.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.NINGUNO, decision=DecisionEscalada.CONTINUAR ---
+Todos los niveles L1-L4 pasaron correctamente. El kernel FFT fue verificado funcionalmente contra el modelo de referencia 'fft_numpy_reference', la equivalencia de schedule fue confirmada por allo.verify, y la síntesis HLS completó con métricas válidas (II=20, latencia=73677 ciclos, DSP=22, BRAM=0). Se puede proceder a la siguiente etapa de la cascada.
+
+✅ Éxito. Guardado en el catálogo: /home/pablo/TFG/results/evaluacion_pipeline/fft_radix2/ii20/run_01/fft_radix2.json

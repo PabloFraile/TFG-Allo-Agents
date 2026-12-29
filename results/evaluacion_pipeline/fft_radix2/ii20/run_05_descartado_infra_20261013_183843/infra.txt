@@ -1,0 +1,1 @@
+SDK (validador): ResultMessage is_error: You've hit your session limit · resets 7:10pm (Europe/Madrid)

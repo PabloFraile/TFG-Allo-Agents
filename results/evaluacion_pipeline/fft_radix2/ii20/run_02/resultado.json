@@ -1,0 +1,161 @@
+{
+  "convergio": true,
+  "exito": true,
+  "exito_coherente_con_cascada": true,
+  "motivo_fin": "exito",
+  "error_orquestador": null,
+  "n_iteraciones": 2,
+  "n_iteraciones_kernel": 2,
+  "n_iteraciones_schedule": 0,
+  "n_regeneraciones": 0,
+  "n_congelados": 0,
+  "fallos_por_nivel": {
+    "L1": 0,
+    "L2": 1,
+    "L3": 0,
+    "L4": 0
+  },
+  "timeouts_l4": 0,
+  "excepciones_validador": 0,
+  "excepciones_ejecutor": 0,
+  "discrepancias_validador_vs_cascada": [],
+  "metricas_hls": {
+    "II": 20,
+    "latencia_peor_caso": "73669",
+    "periodo_reloj_estimado_ns": "2.846",
+    "BRAM": "0",
+    "DSP": "19",
+    "LUT": "19612",
+    "FF": "27821"
+  },
+  "metricas_segun_validador": {
+    "II": 20,
+    "latencia_peor_caso": "73669",
+    "periodo_reloj_estimado_ns": "2.846",
+    "BRAM": "0",
+    "DSP": "19",
+    "LUT": "19612",
+    "FF": "27821"
+  },
+  "t_total_s": 540.9,
+  "t_generacion_s": 371.1,
+  "t_ejecutor_s": 153.9,
+  "t_validador_s": 15.8,
+  "uso_por_rol": {
+    "generador": {
+      "llamadas": 2,
+      "input_tokens": 4,
+      "output_tokens": 44022,
+      "cache_read_input_tokens": 59631,
+      "cache_creation_input_tokens": 3477
+    },
+    "validador": {
+      "llamadas": 2,
+      "input_tokens": 4,
+      "output_tokens": 753,
+      "cache_read_input_tokens": 42444,
+      "cache_creation_input_tokens": 6249
+    }
+  },
+  "presupuestos_orquestador": {
+    "MAX_ITERACIONES": 6,
+    "MAX_INTENTOS_SCHEDULE": 8,
+    "MAX_ITERACIONES_TOTAL": 25,
+    "MAX_FALLOS_L2_SEGUIDOS": 2
+  },
+  "iteraciones": [
+    {
+      "intento": 1,
+      "modo": "kernel",
+      "n_errores_en_contexto": 0,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 20881,
+          "cache_read_input_tokens": 31406,
+          "cache_creation_input_tokens": 0
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 392,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3026
+        }
+      },
+      "t_generacion_s": 167.9,
+      "t_ejecutor_s": 4.2,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 229 índices discrepantes de 1024. Primeros 10: [15, 31, 47, 59, 60, 61, 62, 63, 94, 95]. max|diff_real|=0.02025, max|diff_imag|=0.02203, tol=0.001",
+      "t_validador_s": 8.4,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 2,
+      "modo": "kernel",
+      "n_errores_en_contexto": 1,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 23141,
+          "cache_read_input_tokens": 28225,
+          "cache_creation_input_tokens": 3477
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 361,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3223
+        }
+      },
+      "t_generacion_s": 203.2,
+      "t_ejecutor_s": 149.7,
+      "niveles_ok": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "primer_fallo_cascada": null,
+      "cascada_ok": true,
+      "metricas_l4": {
+        "II": 20,
+        "latencia_peor_caso": "73669",
+        "periodo_reloj_estimado_ns": "2.846",
+        "BRAM": "0",
+        "DSP": "19",
+        "LUT": "19612",
+        "FF": "27821"
+      },
+      "l4_timeout": false,
+      "salida_fallo": null,
+      "t_validador_s": 7.4,
+      "validador_nivel_fallo": "ninguno",
+      "validador_decision": "continuar",
+      "validador_metricas": {
+        "II": 20,
+        "latencia_peor_caso": "73669",
+        "periodo_reloj_estimado_ns": "2.846",
+        "BRAM": "0",
+        "DSP": "19",
+        "LUT": "19612",
+        "FF": "27821"
+      }
+    }
+  ],
+  "objetivo_ii": 20,
+  "bloque": "fft_radix2",
+  "fecha": "2026-10-13T17:55:07"
+}

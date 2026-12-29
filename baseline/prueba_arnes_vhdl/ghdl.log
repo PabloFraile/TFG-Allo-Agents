@@ -1,0 +1,10 @@
+
+$ ghdl -a --std=08 -frelaxed --workdir=ghdl_work kernel.vhd
+
+$ ghdl -a --std=08 -frelaxed --workdir=ghdl_work tb.vhd
+
+$ ghdl -e --std=08 -frelaxed --workdir=ghdl_work tb
+
+$ ghdl -r --std=08 -frelaxed --workdir=ghdl_work tb --ieee-asserts=disable-at-0 --max-stack-alloc=0
+tb.vhd:86:5:@30325ns:(report note): BASELINE_LAT 2002
+tb.vhd:97:5:@40566ns:(report note): BASELINE_SIM_DONE

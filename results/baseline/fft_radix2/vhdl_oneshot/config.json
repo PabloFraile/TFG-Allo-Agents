@@ -1,0 +1,52 @@
+{
+  "spec_ruta": "/home/pablo/TFG/specs/spec_example.yaml",
+  "spec_enviada": {
+    "bloque": "fft_radix2",
+    "descripcion": "Kernel de una mariposa FFT radix-2 (Cooley-Tukey), entrada compleja de N puntos, salida compleja de N puntos.\n",
+    "entradas": [
+      {
+        "nombre": "x_real",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      },
+      {
+        "nombre": "x_imag",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      }
+    ],
+    "salidas": [
+      {
+        "nombre": "y_real",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      },
+      {
+        "nombre": "y_imag",
+        "tipo": "allo.float32",
+        "forma": [
+          1024
+        ]
+      }
+    ],
+    "golden_model_id": "fft_numpy_reference",
+    "restricciones": {
+      "throughput_min": "100e6"
+    }
+  },
+  "tolerancia": 0.001,
+  "part": "xcu280-fsvh2892-2L-e",
+  "periodo_reloj_ns": 3.33,
+  "timeout_sim_s": 900,
+  "timeout_sintesis_s": 1800,
+  "max_ciclos": 5000000,
+  "sin_sintesis": false,
+  "modelo": "(por defecto del SDK)",
+  "system_prompt": "Eres un ingeniero experto en diseño digital RTL en VHDL para FPGA AMD/Xilinx\nUltraScale+ con Vivado 2023.1. Escribes VHDL-2008 sintetizable, correcto y\noptimizado.\n\nReglas de entrega:\n- Devuelve UN ÚNICO bloque de código ```vhdl con el archivo kernel.vhd completo\n  (todas las entidades, arquitecturas y paquetes propios que necesites).\n- La entidad top debe tener EXACTAMENTE el nombre y los puertos que se te indican.\n- Solo bibliotecas estándar IEEE (std_logic_1164, numeric_std, math_real,\n  fixed_pkg, float_pkg...). No uses IP de Vivado ni primitivas del fabricante:\n  el flujo no las genera.\n- No incluyas testbench: el testbench ya existe.\n- No expliques nada fuera del bloque de código.\n"
+}

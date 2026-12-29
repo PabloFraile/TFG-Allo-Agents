@@ -1,0 +1,115 @@
+
+=== Iteración de kernel 1/6 (intento global #1) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    PI: float32 = 3.141592653589793
+
+    # --- Bit-reversal permutation (load input in bit-reversed order) ---
+    for i in range(1024):
+        idx: int32 = i
+        rev: int32 = 0
+        for b in range(10) ...
+    (código completo guardado en debug_iteraciones/intento_1.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+La verificación funcional (L2) falló: el kernel generado difiere de la referencia 'fft_numpy_reference' en 995 de 1024 índices. Las discrepancias (max|diff_real|=5.146, max|diff_imag|=5.553, tol=0.001) son muy grandes y afectan casi toda la salida, lo que sugiere un error estructural en el algoritmo (p.ej. orden de bit-reversal, factor de escala, o etapa de mariposa FFT incorrecta) y no un simple problema de precisión numérica. Revisar la implementación del kernel antes de reintentar.
+
+=== Iteración de kernel 2/6 (intento global #2) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    PI: float32 = 3.14159265358979
+
+    buf_real: float32[1024]
+    buf_imag: float32[1024]
+
+    # ---- Bit-reversal permutation (10 bits, N=1024) ----
+    for i in range(1024):
+        rev: int32 = 0
+         ...
+    (código completo guardado en debug_iteraciones/intento_2.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+El kernel generado no coincide numéricamente con la referencia 'fft_numpy_reference': 229 de 1024 índices discrepantes (22.4%), concentrados en bloques contiguos (15, 31, 47, 59-63, 94-95, ...), lo que sugiere un patrón sistemático (p.ej. bit-reversal o twiddle-factor incorrecto en una etapa de la FFT) más que ruido numérico aleatorio. max|diff_real|=0.02025 y max|diff_imag|=0.02203 superan la tolerancia de 0.001 en más de 20x. Revisar la implementación de la etapa correspondiente (indexación/twiddle factors) antes de reintentar.
+⚠️  2 fallos consecutivos en L2 (umbral=2) -- forzando regeneración desde cero aunque el Validador propuso 'continuar'.
+↻ Regenerando desde cero (se descarta el historial de errores).
+
+=== Iteración de kernel 3/6 (intento global #3) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    PI: float32 = 3.141592653589793
+
+    # Bit-reversal permutation (10 bits, N=1024)
+    for i in range(1024):
+        idx: int32 = i
+        rev: int32 = 0
+        for b in range(10):
+            bit: int32  ...
+    (código completo guardado en debug_iteraciones/intento_3.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+El kernel generado falla la verificación funcional contra la referencia NumPy de FFT: 995 de 1024 índices discrepantes (97% de las salidas), con error máximo muy por encima de la tolerancia (max|diff_real|=5.146, max|diff_imag|=5.553 vs tol=0.001). Esto no es un problema de precisión numérica menor (los errores son de orden ~1000x la tolerancia), sino indicativo de un fallo estructural en el kernel: posible orden incorrecto de mariposas (butterfly), bit-reversal mal aplicado, twiddle factors erróneos, o normalización/escala incorrecta. Revisar la implementación del algoritmo FFT antes de reintentar la verificación.
+
+=== Iteración de kernel 4/6 (intento global #4) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    NEG_PI: float32 = -3.14159265358979
+
+    buf_real: float32[1024] = 0.0
+    buf_imag: float32[1024] = 0.0
+
+    # ---- Bit-reversal permutation (10 bits for N=1024) ----
+    for i in range(1024):
+        tem ...
+    (código completo guardado en debug_iteraciones/intento_4.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.L2_FUNCIONAL, decision=DecisionEscalada.CONTINUAR ---
+Falla la verificación numérica contra la referencia NumPy de FFT: 229/1024 índices discrepantes, concentrados en bloques de 16 muestras (15,31,47,59-63,94,95,...), patrón típico de error en etapa de bit-reversal/twiddle-factor o mala indexación en una etapa de mariposa (radix). max|diff_real|=0.02026, max|diff_imag|=0.02203 frente a tol=0.001 (~20x por encima). Revisar la implementación de la etapa correspondiente (indexación de twiddle factors y orden bit-reverse) antes de reintentar. Este es el 1er fallo consecutivo en L2; si vuelve a fallar en la próxima iteración, se recomendará regenerar el kernel en lugar de solo ajustar parámetros.
+⚠️  2 fallos consecutivos en L2 (umbral=2) -- forzando regeneración desde cero aunque el Validador propuso 'continuar'.
+↻ Regenerando desde cero (se descarta el historial de errores).
+
+=== Iteración de kernel 5/6 (intento global #5) ===
+--- Código generado ---
+### KERNEL
+```python
+import allo
+from allo.ir.types import float32, int32
+
+
+def kernel(x_real: float32[1024], x_imag: float32[1024],
+           y_real: float32[1024], y_imag: float32[1024]):
+    # Bit-reversal permutation (computed in-kernel, no precomputed tables)
+    for i in range(1024):
+        rev: int32 = 0
+        tmp: int32 = i
+        for b in range(10):
+            bit: int32 = tmp % 2
+  ...
+    (código completo guardado en debug_iteraciones/intento_5.txt)
+--- Informe del validador: nivel_fallo=NivelFallo.NINGUNO, decision=DecisionEscalada.CONTINUAR ---
+L1-L4 superados sin incidencias. Kernel FFT verificado funcional y de schedule contra el modelo de referencia 'fft_numpy_reference', y la síntesis HLS cierra con II=20, latencia peor caso 73638 ciclos, periodo de reloj estimado 2.846 ns (~351 MHz), sin uso de BRAM, 19 DSP, 18969 LUT y 27596 FF. Se puede avanzar a la siguiente etapa de la cascada.
+
+✅ Éxito. Guardado en el catálogo: /home/pablo/TFG/results/evaluacion_pipeline/fft_radix2/ii20/run_04/fft_radix2.json

@@ -1,0 +1,269 @@
+{
+  "convergio": true,
+  "exito": true,
+  "exito_coherente_con_cascada": true,
+  "motivo_fin": "exito",
+  "error_orquestador": null,
+  "n_iteraciones": 5,
+  "n_iteraciones_kernel": 5,
+  "n_iteraciones_schedule": 0,
+  "n_regeneraciones": 0,
+  "n_congelados": 0,
+  "fallos_por_nivel": {
+    "L1": 0,
+    "L2": 4,
+    "L3": 0,
+    "L4": 0
+  },
+  "timeouts_l4": 0,
+  "excepciones_validador": 0,
+  "excepciones_ejecutor": 0,
+  "discrepancias_validador_vs_cascada": [],
+  "metricas_hls": {
+    "II": 20,
+    "latencia_peor_caso": "73638",
+    "periodo_reloj_estimado_ns": "2.846",
+    "BRAM": "0",
+    "DSP": "19",
+    "LUT": "18969",
+    "FF": "27596"
+  },
+  "metricas_segun_validador": {
+    "II": 20,
+    "latencia_peor_caso": "73638",
+    "periodo_reloj_estimado_ns": "2.846",
+    "BRAM": "0",
+    "DSP": "19",
+    "LUT": "18969",
+    "FF": "27596"
+  },
+  "t_total_s": 990.6,
+  "t_generacion_s": 789.0,
+  "t_ejecutor_s": 166.1,
+  "t_validador_s": 35.4,
+  "uso_por_rol": {
+    "generador": {
+      "llamadas": 5,
+      "input_tokens": 18,
+      "output_tokens": 90606,
+      "cache_read_input_tokens": 281887,
+      "cache_creation_input_tokens": 47454
+    },
+    "validador": {
+      "llamadas": 5,
+      "input_tokens": 10,
+      "output_tokens": 1693,
+      "cache_read_input_tokens": 109134,
+      "cache_creation_input_tokens": 12440
+    }
+  },
+  "presupuestos_orquestador": {
+    "MAX_ITERACIONES": 6,
+    "MAX_INTENTOS_SCHEDULE": 8,
+    "MAX_ITERACIONES_TOTAL": 25,
+    "MAX_FALLOS_L2_SEGUIDOS": 2
+  },
+  "iteraciones": [
+    {
+      "intento": 1,
+      "modo": "kernel",
+      "n_errores_en_contexto": 0,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 17752,
+          "cache_read_input_tokens": 31406,
+          "cache_creation_input_tokens": 0
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 307,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3024
+        }
+      },
+      "t_generacion_s": 157.7,
+      "t_ejecutor_s": 4.0,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 995 índices discrepantes de 1024. Primeros 10: [3, 5, 6, 7, 9, 10, 11, 12, 13, 14]. max|diff_real|=5.146, max|diff_imag|=5.553, tol=0.001",
+      "t_validador_s": 7.0,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 2,
+      "modo": "kernel",
+      "n_errores_en_contexto": 1,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 6,
+          "output_tokens": 22225,
+          "cache_read_input_tokens": 101540,
+          "cache_creation_input_tokens": 20276
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 351,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3026
+        }
+      },
+      "t_generacion_s": 199.0,
+      "t_ejecutor_s": 4.3,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 229 índices discrepantes de 1024. Primeros 10: [15, 31, 47, 59, 60, 61, 62, 63, 94, 95]. max|diff_real|=0.02025, max|diff_imag|=0.02203, tol=0.001",
+      "t_validador_s": 7.4,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 3,
+      "modo": "kernel",
+      "n_errores_en_contexto": 0,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 4,
+          "output_tokens": 14397,
+          "cache_read_input_tokens": 60358,
+          "cache_creation_input_tokens": 9008
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 355,
+          "cache_read_input_tokens": 24246,
+          "cache_creation_input_tokens": 0
+        }
+      },
+      "t_generacion_s": 116.8,
+      "t_ejecutor_s": 3.8,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 995 índices discrepantes de 1024. Primeros 10: [3, 5, 6, 7, 9, 10, 11, 12, 13, 14]. max|diff_real|=5.146, max|diff_imag|=5.553, tol=0.001",
+      "t_validador_s": 7.8,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 4,
+      "modo": "kernel",
+      "n_errores_en_contexto": 1,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 4,
+          "output_tokens": 16442,
+          "cache_read_input_tokens": 57177,
+          "cache_creation_input_tokens": 18170
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 380,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3167
+        }
+      },
+      "t_generacion_s": 148.3,
+      "t_ejecutor_s": 3.9,
+      "niveles_ok": {
+        "L1": true,
+        "L2": false
+      },
+      "primer_fallo_cascada": "L2",
+      "cascada_ok": false,
+      "metricas_l4": null,
+      "l4_timeout": false,
+      "salida_fallo": "Diff contra 'fft_numpy_reference': 229 índices discrepantes de 1024. Primeros 10: [15, 31, 47, 59, 60, 61, 62, 63, 94, 95]. max|diff_real|=0.02026, max|diff_imag|=0.02203, tol=0.001",
+      "t_validador_s": 6.4,
+      "validador_nivel_fallo": "L2",
+      "validador_decision": "continuar",
+      "validador_metricas": null
+    },
+    {
+      "intento": 5,
+      "modo": "kernel",
+      "n_errores_en_contexto": 0,
+      "uso": {
+        "generador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 19790,
+          "cache_read_input_tokens": 31406,
+          "cache_creation_input_tokens": 0
+        },
+        "validador": {
+          "llamadas": 1,
+          "input_tokens": 2,
+          "output_tokens": 300,
+          "cache_read_input_tokens": 21222,
+          "cache_creation_input_tokens": 3223
+        }
+      },
+      "t_generacion_s": 167.2,
+      "t_ejecutor_s": 150.1,
+      "niveles_ok": {
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true
+      },
+      "primer_fallo_cascada": null,
+      "cascada_ok": true,
+      "metricas_l4": {
+        "II": 20,
+        "latencia_peor_caso": "73638",
+        "periodo_reloj_estimado_ns": "2.846",
+        "BRAM": "0",
+        "DSP": "19",
+        "LUT": "18969",
+        "FF": "27596"
+      },
+      "l4_timeout": false,
+      "salida_fallo": null,
+      "t_validador_s": 6.8,
+      "validador_nivel_fallo": "ninguno",
+      "validador_decision": "continuar",
+      "validador_metricas": {
+        "II": 20,
+        "latencia_peor_caso": "73638",
+        "periodo_reloj_estimado_ns": "2.846",
+        "BRAM": "0",
+        "DSP": "19",
+        "LUT": "18969",
+        "FF": "27596"
+      }
+    }
+  ],
+  "objetivo_ii": 20,
+  "bloque": "fft_radix2",
+  "fecha": "2026-10-13T18:19:54"
+}
